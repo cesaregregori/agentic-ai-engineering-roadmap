@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import OpenAI from "openai";
-import { createOpenAIAdapter } from "../adapters/openai-adapter.js";
+import { createOpenAIAdapter, type OpenAIFailureDiagnostic } from "../adapters/openai-adapter.js";
 import { runValidatedGateway } from "../application/validated-gateway.js";
 
 function fixture(...responses: Response[]) {
   const requests: unknown[] = [];
+  const diagnostics: OpenAIFailureDiagnostic[] = [];
   const model = "fixture-model";
   const client = new OpenAI({
     apiKey: "fixture-key",
@@ -19,6 +20,7 @@ function fixture(...responses: Response[]) {
   });
   return {
     requests,
+    diagnostics,
     configuration: {
       developerInstructions: "Trusted application rules",
       maxModels: 1,
@@ -29,7 +31,7 @@ function fixture(...responses: Response[]) {
           supportedCapabilities: [],
           countTokens: (text: string) => text.length,
         },
-        adapter: createOpenAIAdapter(client, model, 64),
+        adapter: createOpenAIAdapter(client, model, 64, (diagnostic) => diagnostics.push(diagnostic)),
       }],
     },
   };
@@ -91,4 +93,26 @@ test("the Router owns the single retry on OpenAI 503", async () => {
     messages: [{ role: "user", content: "Hello" }],
   }, configuration), { ok: false, reason: "unavailable" });
   assert.equal(requests.length, 2);
+});
+
+test("smoke diagnostics distinguish incomplete output from an API rejection", async () => {
+  const input = { messages: [{ role: "user", content: "Hello" }] };
+  const incomplete = fixture(Response.json({
+    object: "response",
+    status: "incomplete",
+    incomplete_details: { reason: "max_output_tokens" },
+    output: [],
+  }));
+  const rejected = fixture(Response.json({
+    error: { code: "invalid_api_key", message: "Private provider error message" },
+  }, { status: 401 }));
+
+  assert.deepEqual(await runValidatedGateway(input, incomplete.configuration), { ok: false, reason: "provider_error" });
+  assert.deepEqual(await runValidatedGateway(input, rejected.configuration), { ok: false, reason: "provider_error" });
+  assert.deepEqual(incomplete.diagnostics, [{
+    kind: "response_error", status: "incomplete", code: null, incompleteReason: "max_output_tokens",
+  }]);
+  assert.deepEqual(rejected.diagnostics, [{
+    kind: "api_error", status: 401, code: "invalid_api_key",
+  }]);
 });

@@ -10,7 +10,7 @@
 
 ## Course completion metric
 - Report course completion at every checkpoint as completed roadmap sprint outcomes divided by the 24 planned sprint outcomes in [the roadmap](agentic-ai-roadmap.md). Each sprint has equal weight. Count an outcome once its deliverables meet the roadmap's definition of done. Report partial work separately.
-- **Course completion: 0% (0/24 sprint outcomes complete).** Sprint 1 is in progress. The gateway, Zod validation, and OpenAI request translation pass local tests. Live provider completion and CI remain unverified.
+- **Course completion: 0% (0/24 sprint outcomes complete).** The learner reported a successful live OpenAI completion in 2,351 ms, and the gateway and Zod validation pass local tests. Sprint 1 closure still requires CI evidence under the roadmap definition of done.
 - **Learning coverage:** Module 01 lessons 1.1–1.8 covered (8/8). The next step is reviewing the first sprint deliverable. Coverage is a teaching indicator separate from roadmap completion.
 
 ## Current stop point — Lesson 1.8
@@ -100,7 +100,7 @@ Offer these options and invite a reasoned choice:
 - Suggested 24-week schedule is a plan, not proof of attended sessions or completed tasks.
 
 ## Next steps
-1. Verify the [approved OpenAI increment](docs/specs/002-validated-openai-gateway.md) with a live smoke invocation after separate authorization and local configuration of `OPENAI_API_KEY` and `LLM_MODEL`. Both variables are currently unset in the command environment. Four new transport tests and ten existing tests passed. Strict type checking passed for `src` and the new smoke script.
+1. Publish the approved [Gateway CI workflow](.github/workflows/gateway-ci.yml) after commit/push authorization, then verify its GitHub Actions run and review the remaining Sprint 1 definition-of-done checks. The workflow uses Node 24 and runs `npm ci`, `npm test`, and `npm run typecheck`. Local verification passed on Node 20 with offline installation, 15 tests, and scoped type checking. The learner's successful [OpenAI smoke check](docs/specs/002-validated-openai-gateway.md) returned `OK`, effective policy `recent`, and 2,351 ms elapsed.
 2. Resolve capability sourcing, fallback eligibility, and per-attempt validation.
 3. Agree on detailed contracts and accepted ADR(s) before implementation.
 4. On explicit approval, create a small implementation spec and then delegate coding/test generation to Codex.

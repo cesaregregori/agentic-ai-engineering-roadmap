@@ -345,3 +345,24 @@ This is an **append-only** history of meaningful learning checkpoints. The curre
 - **Authorized and implemented:** Added [Zod validation and one OpenAI Responses adapter](specs/002-validated-openai-gateway.md) through the existing TypeScript path. The text-only boundary keeps developer instructions in trusted configuration.
 - **Evidence:** `npm test` passed 14 tests. Strict type checking passed for `src` and the new smoke script. The simulated SDK transport verified the request, error normalization, zero calls on invalid inputs, and one Router retry on 503. No live calls were made.
 - **Next:** Configure the locally missing environment variables and obtain separate live smoke authorization. Verify the remaining Sprint 1 completion criteria.
+
+## 2026-11-28 — Live smoke diagnosis
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 8/8 lessons.
+- **Evidence:** The learner reported a live smoke outcome of `provider_error` after 7,646 ms. Added diagnostic status and codes to the smoke script without exposing provider error text or request content. Fifteen local tests and scoped strict type checking passed.
+- **Next:** Determine the live failure cause from the diagnostic fields on the next smoke invocation. Successful live completion remains unverified.
+
+## 2026-11-28 — OpenAI smoke blocked by prepaid balance
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 8/8 lessons.
+- **Evidence:** The learner reported HTTP 429 with `credit_balance_exhausted`. [OpenAI guidance](https://help.openai.com/en/articles/5955604-troubleshooting-api-rate-limits-and-429-errors) identifies exhausted prepaid credits. The API returned a diagnostic rejection. Successful live completion remains unverified.
+- **Next:** Retry the smoke check when the configured API organization has available credits. No additional provider calls or tests were run.
+
+## 2026-11-28 — First successful live OpenAI completion
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 8/8 lessons.
+- **Evidence:** The learner ran the live smoke check and reported `ok: true`, output `OK`, effective policy `recent`, and 2,351 ms elapsed. This verifies the live text completion path for that invocation. No additional calls or tests were run in this turn.
+- **Next:** Review the remaining Sprint 1 completion criteria. No tracked GitHub Actions workflow was found and CI is unverified.
+
+## 2026-11-28 — Gateway CI workflow implemented
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 8/8 lessons.
+- **Implemented:** The learner approved a [GitHub Actions workflow](../.github/workflows/gateway-ci.yml) for installation, tests, and type checking on push and pull request. Type checking covers gateway sources, tests, and the current smoke script.
+- **Evidence:** Offline clean install, 15 tests, and scoped type checking passed locally on Node 20. The workflow targets Node 24. The hosted run is unverified pending publication.
+- **Next:** Publish after explicit commit/push authorization and check the hosted CI result.
