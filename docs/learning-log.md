@@ -157,3 +157,191 @@ This is an **append-only** history of meaningful learning checkpoints. The curre
 - **Authorized and implemented:** Added the [bounded spec](specs/001-local-gateway.md) and a TypeScript request path covering `recent`, candidate validation, local budgets, normalized errors, and bounded retry and fallback with scripted adapters.
 - **Evidence:** Ten tests passed and strict type checking passed for `src`. Full-project type checking reports existing errors in `experiments/02-inference.ts`. Live provider behavior and streaming were not exercised.
 - **Next:** Review the local implementation against ADR-001 and ADR-002 and agree on the next increment.
+
+## 2026-11-28 — Lesson 1.3 and course completion metric
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Sprint 1 is in progress. Module 01 teaching coverage is 2/8 lessons with Lesson 1.3 in progress. The learner requested the percentage at each checkpoint.
+- **Covered:** Started the sampling contract exercise. Compared semantic profiles, explicit temperature, and model defaults under heterogeneous capabilities. No new design was accepted or implemented.
+- **Evidence:** The previous scripted gateway increment is in commit `78db2c5`. No tests were run in this session.
+- **Next:** Choose the sampling contract and define its behavior across model switches.
+
+## 2026-11-28 — Explicit temperature selected
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 2/8 lessons, with Lesson 1.3 in progress.
+- **Confirmed:** Option B exposes an explicit temperature parameter. The learner has not yet stated a rationale. [ADR-003](adr/ADR-003-explicit-sampling-control.md) is proposed.
+- **Next:** Decide whether fallback must honor explicit temperature or can use model defaults with client opt-in. No code or tests changed.
+
+## 2026-11-28 — Semantic sampling profile selected
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 2/8 lessons, with Lesson 1.3 in progress.
+- **Confirmed:** Option A replaces B. The learner chose to expose sampling intent and map it internally, following the context policy contract. If an otherwise eligible fallback lacks equivalent controls, it may use its defaults. [ADR-003](adr/ADR-003-explicit-sampling-control.md) remains proposed.
+- **Next:** Decide whether response metadata discloses profile degradation on fallback. No implementation or runtime verification was performed.
+
+## 2026-11-28 — Effective sampling metadata
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 2/8 lessons, with Lesson 1.3 in progress.
+- **Confirmed:** Report the effective sampling outcome in response metadata, following the context policy precedent. Report model defaults when the responding fallback could not apply the profile.
+- **Next:** Ratify the agreed scope of [ADR-003](adr/ADR-003-explicit-sampling-control.md). No implementation or runtime verification was performed.
+
+## 2026-11-28 — ADR-003 ratified
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 3/8 lessons.
+- **Accepted:** The learner ratified [ADR-003](adr/ADR-003-explicit-sampling-control.md) for semantic sampling profiles, best-effort fallback, and effective sampling metadata. Naming, mappings, and wire format remain open. No implementation or tests were run.
+- **Next:** Start Lesson 1.4 on token economics and request budgets across attempts.
+
+## 2026-11-28 — Token economics workshop started
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 3/8 lessons, with Lesson 1.4 in progress.
+- **Covered:** Distinguished per-model context limits from spending across attempts. Compared per-attempt ceilings, shared request budgets, and reporting-only accounting. Considered unknown usage after a timeout.
+- **Next:** Choose the spending budget scope. No decision, implementation, or runtime verification yet.
+
+## 2026-11-28 — Strict and per-attempt spending modes
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 3/8 lessons, with Lesson 1.4 in progress.
+- **Confirmed:** Strict mode shares one request spending ceiling. Per-attempt mode checks the ceiling independently for each dispatch. The learner drew an analogy with strict mode in programming languages. [ADR-004](adr/ADR-004-request-spending-budgets.md) is proposed.
+- **Next:** Decide how strict mode accounts for dispatched attempts with unknown usage. No implementation or runtime verification was performed.
+
+## 2026-11-28 — Strict reservation on unknown usage
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 3/8 lessons, with Lesson 1.4 in progress.
+- **Confirmed:** Retain the dispatched attempt's reservation while usage is unknown. A 6-cent reservation against a 10-cent ceiling blocks a 5-cent fallback. [ADR-004](adr/ADR-004-request-spending-budgets.md) remains proposed.
+- **Next:** Decide whether strict mode requires a defensible cost bound before dispatch. No implementation or runtime verification was performed.
+
+## 2026-11-28 — Strict admission with estimated cost
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 3/8 lessons, with Lesson 1.4 in progress.
+- **Confirmed:** Admit a dispatch in strict mode if the available estimate fits, even when a defensible upper bound is unavailable. Actual charges may exceed the admission ceiling. [ADR-004](adr/ADR-004-request-spending-budgets.md) remains proposed.
+- **Next:** Decide how known actual cost replaces the estimate for subsequent admission decisions. No implementation or runtime verification was performed.
+
+## 2026-11-28 — Actual cost replaces the reservation
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 3/8 lessons, with Lesson 1.4 in progress.
+- **Confirmed:** Use actual cost in place of the reservation once available so subsequent admission uses known spend. A primary that costs 8 cents leaves 2 cents of a 10-cent request ceiling.
+- **Next:** Ratify the accounting scope of [ADR-004](adr/ADR-004-request-spending-budgets.md). No implementation or runtime verification was performed.
+
+## 2026-11-28 — ADR-004 ratified
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 4/8 lessons.
+- **Accepted:** The learner ratified [ADR-004](adr/ADR-004-request-spending-budgets.md) for shared strict admission, independent per-attempt checks, and replacing reservations with actual costs when available. Default budget mode, estimator inputs, and public naming remain open.
+- **Next:** Start Lesson 1.5 on provider APIs and the common gateway contract. No implementation or runtime verification was performed.
+
+## 2026-11-28 — Provider APIs workshop started
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 4/8 lessons, with Lesson 1.5 in progress.
+- **Covered:** Compared gateway-defined capabilities with a provider-specific extension using a hypothetical native citations feature. Discussed validation and fallback consequences. No new decision, code, or runtime verification.
+- **Next:** Choose whether the public request contract exposes provider-specific options directly.
+
+## 2026-11-28 — Common capability contract selected
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 4/8 lessons, with Lesson 1.5 in progress.
+- **Confirmed:** Option A exposes gateway-defined capabilities. The learner has not yet stated a rationale. [ADR-005](adr/ADR-005-common-provider-capabilities.md) is proposed.
+- **Next:** Decide whether required citations can be supplied through gateway-side validation or require native provider support. No implementation or runtime verification was performed.
+
+## 2026-11-28 — Reconstructed citations on fallback
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 4/8 lessons, with Lesson 1.5 in progress.
+- **Confirmed:** An eligible fallback can provide reconstructed, gateway-verified citations. The learner accepts a different mechanism because fallback is a second choice after provider failure.
+- **Next:** Define the verification threshold in [ADR-005](adr/ADR-005-common-provider-capabilities.md). No implementation or runtime verification was performed.
+
+## 2026-11-28 — Citation verification status
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 4/8 lessons, with Lesson 1.5 in progress.
+- **Confirmed:** Use the verified label only after checking the reference and claim support. Return an available passage with an explicit inconclusive status when verification cannot establish support.
+- **Next:** Decide whether an inconclusive citation satisfies a request with required citations. [ADR-005](adr/ADR-005-common-provider-capabilities.md) remains proposed. No implementation or tests were run.
+
+## 2026-11-28 — Strict and normal citation outcomes
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 4/8 lessons, with Lesson 1.5 in progress.
+- **Confirmed:** An inconclusive result invalidates the response in strict citation mode. In normal mode the response remains valid with a warning. Both return the available passage. Citation validation is independent of spending mode.
+- **Next:** Decide how to handle explicitly contradictory passages in [ADR-005](adr/ADR-005-common-provider-capabilities.md). No implementation or tests were run.
+
+## 2026-11-28 — Contradictory citations invalidate the response
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 4/8 lessons, with Lesson 1.5 in progress.
+- **Confirmed:** A cited passage that contradicts its associated claim invalidates the response in both strict and normal citation modes.
+- **Next:** Ratify the agreed scope of [ADR-005](adr/ADR-005-common-provider-capabilities.md). Runtime behavior is unverified.
+
+## 2026-11-28 — ADR-005 ratified
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 5/8 lessons.
+- **Accepted:** [ADR-005](adr/ADR-005-common-provider-capabilities.md) covers the common capability contract, reconstructed citations on eligible fallback, and strict and normal validation outcomes. Compatibility evidence and wire format remain open.
+- **Next:** Start Lesson 1.6 on the streaming event contract. No implementation or tests were run.
+
+## 2026-11-28 — Streaming workshop started
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 5/8 lessons, with Lesson 1.6 in progress.
+- **Covered:** Compared one ordered stream of typed events with separate text and control channels. Used the accepted restart and terminal error semantics in ADR-002 to define observable acceptance goals.
+- **Next:** Choose the client-visible stream contract. No new decision, implementation, or tests.
+
+## 2026-11-28 — One ordered stream selected
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 5/8 lessons, with Lesson 1.6 in progress.
+- **Confirmed:** The learner chose a single ordered stream of typed events. [ADR-006](adr/ADR-006-typed-stream-events.md) records the choice and the shared ordering of text and control events.
+- **Next:** Decide how a client handles transport closure without a terminal event. No implementation or tests were run.
+
+## 2026-11-28 — Explicit stream completion
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 5/8 lessons, with Lesson 1.6 in progress.
+- **Confirmed:** Only an explicit completion event signals success. Closure before any terminal event means interruption. Recorded in [ADR-006](adr/ADR-006-typed-stream-events.md).
+- **Next:** Decide when to expose text for strict citation requests. No implementation or tests were run.
+
+## 2026-11-28 — Strict citation stream buffering
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 5/8 lessons, with Lesson 1.6 in progress.
+- **Confirmed:** Buffer strict citation answers until verification succeeds. Discard the answer and send a terminal error when verification fails or is interrupted. Preserve applicable source passage diagnostics under ADR-005.
+- **Next:** Ratify the agreed scope of [ADR-006](adr/ADR-006-typed-stream-events.md). No implementation or tests were run.
+
+## 2026-11-28 — ADR-006 ratified
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 6/8 lessons.
+- **Accepted:** The learner ratified [ADR-006](adr/ADR-006-typed-stream-events.md) for a single ordered stream, explicit completion, and buffering until strict citation verification succeeds. Event names, wire encoding, and buffer limits remain open.
+- **Next:** Start Lesson 1.7 on failure modes, beginning with provider timeout and client cancellation. No implementation or tests were run.
+
+## 2026-11-28 — Failure modes workshop started
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 6/8 lessons, with Lesson 1.7 in progress.
+- **Covered:** Distinguished attempt timeout, overall deadline expiry, and client cancellation. Compared retry, immediate fallback, and terminal failure for a timed-out primary before output. Considered unknown provider usage under ADR-004.
+- **Next:** Choose the Router action for the primary attempt timeout. No new decision, implementation, or tests.
+
+## 2026-11-28 — One retry on pre-output timeout
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 6/8 lessons, with Lesson 1.7 in progress.
+- **Confirmed:** Retry once on a pre-output attempt timeout, subject to request budgets, then try an eligible fallback after a repeated timeout. [ADR-007](adr/ADR-007-timeouts-and-cancellation.md) is proposed.
+- **Next:** Handle cancellation while a retry is pending. No implementation or tests were run.
+
+## 2026-11-28 — Request-wide client cancellation
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 6/8 lessons, with Lesson 1.7 in progress.
+- **Confirmed:** Client cancellation stops the request, blocks pending retries and fallbacks, and stops local processing. Remote usage can remain unknown after dispatch.
+- **Next:** Decide whether timeout and pre-output 503 share a retry allowance in [ADR-007](adr/ADR-007-timeouts-and-cancellation.md). No implementation or tests were run.
+
+## 2026-11-28 — Shared same-model retry allowance
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 6/8 lessons, with Lesson 1.7 in progress.
+- **Confirmed:** Timeout and 503 share one retry on the same model. If that retry also fails with an eligible error, proceed to fallback instead of retrying the same model again.
+- **Next:** Clarify whether there may be successive fallbacks within ADR-002's routing limit. [ADR-007](adr/ADR-007-timeouts-and-cancellation.md) remains proposed. No implementation or tests were run.
+
+## 2026-11-28 — Bounded fallback chain reaffirmed
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 6/8 lessons, with Lesson 1.7 in progress.
+- **Confirmed:** Successive eligible fallbacks remain allowed under ADR-002's routing limits. The one-retry rule applies within each model target.
+- **Next:** Define overall request deadline expiry behavior in [ADR-007](adr/ADR-007-timeouts-and-cancellation.md). No implementation or tests were run.
+
+## 2026-11-28 — Overall deadline blocks new dispatches
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 6/8 lessons, with Lesson 1.7 in progress.
+- **Confirmed:** At the overall deadline, block new calls and allow an already dispatched attempt to finish. Return its successful result or a terminal timeout. Client cancellation still stops local work.
+- **Next:** Define the active attempt timeout after the dispatch cutoff in [ADR-007](adr/ADR-007-timeouts-and-cancellation.md). No implementation or tests were run.
+
+## 2026-11-28 — Attempt timeout survives the dispatch cutoff
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 6/8 lessons, with Lesson 1.7 in progress.
+- **Confirmed:** An active attempt keeps its original timeout after the global cutoff, including during streaming. Timeout after the cutoff is terminal and any partial response is discarded.
+- **Next:** Ratify [ADR-007](adr/ADR-007-timeouts-and-cancellation.md). No implementation or tests were run.
+
+## 2026-11-28 — ADR-007 ratified
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 7/8 lessons.
+- **Accepted:** The learner ratified [ADR-007](adr/ADR-007-timeouts-and-cancellation.md) for a shared same-model retry allowance, the bounded fallback chain, request-wide cancellation, and the global dispatch cutoff with the original attempt timeout. Timeout values and configuration remain open.
+- **Next:** Start Lesson 1.8 on model routing. No implementation or tests were run.
+
+## 2026-11-28 — Model routing workshop started
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 7/8 lessons, with Lesson 1.8 in progress.
+- **Covered:** Compared configured priority, runtime ranking, and runtime ranking limited to fallbacks. The example delegates model selection to the gateway and preserves ADR-002 for an explicitly selected primary.
+- **Next:** Choose the ordering policy for automatic model selection. No new decision, implementation, or tests.
+
+## 2026-11-28 — Configured routing order selected
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 7/8 lessons, with Lesson 1.8 in progress.
+- **Confirmed:** Use configured priority order for automatic routing in the first version. The learner has not yet stated a rationale. [ADR-008](adr/ADR-008-configured-model-routing.md) is proposed.
+- **Next:** Decide whether a configuration update can change fallback order for a request already in flight. No implementation or tests were run.
+
+## 2026-11-28 — Route order fixed per request
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 7/8 lessons, with Lesson 1.8 in progress.
+- **Confirmed:** Keep the configured order resolved at request start through retries and fallbacks. Apply new ordering to subsequent requests. This makes the in-flight route reproducible while eligibility remains subject to current request budgets.
+- **Next:** Ratify [ADR-008](adr/ADR-008-configured-model-routing.md). No implementation or tests were run.
+
+## 2026-11-28 — ADR-008 ratified and Module 01 teaching covered
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 8/8 lessons.
+- **Accepted:** [ADR-008](adr/ADR-008-configured-model-routing.md) covers configured priority fixed for the lifetime of each request. Configuration format and reload mechanism remain open. No implementation or tests were run for this decision.
+- **Next:** Compare the verified local gateway with the first sprint outcome and agree on the next implementation increment.
+
+## 2026-11-28 — Sprint 1 validation and provider increment proposed
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 8/8 lessons.
+- **Evidence:** The local gateway already exposes an async TypeScript entry point and has a scripted provider contract. The OpenAI SDK is already listed as a dependency. Zod validation and a live gateway completion remain unverified.
+- **Proposed:** Validate external input with Zod, add one OpenAI adapter, and verify zero dispatches on invalid input plus one successful live smoke request after separate authorization. Use the TypeScript entry point for this increment. No code changes or tests were run.
+- **Next:** Obtain implementation approval before writing the bounded spec.
+
+## 2026-11-28 — Validated OpenAI increment implemented locally
+- **Progress:** 0% (0/24 completed roadmap sprint outcomes). Module 01 teaching coverage is 8/8 lessons.
+- **Authorized and implemented:** Added [Zod validation and one OpenAI Responses adapter](specs/002-validated-openai-gateway.md) through the existing TypeScript path. The text-only boundary keeps developer instructions in trusted configuration.
+- **Evidence:** `npm test` passed 14 tests. Strict type checking passed for `src` and the new smoke script. The simulated SDK transport verified the request, error normalization, zero calls on invalid inputs, and one Router retry on 503. No live calls were made.
+- **Next:** Configure the locally missing environment variables and obtain separate live smoke authorization. Verify the remaining Sprint 1 completion criteria.

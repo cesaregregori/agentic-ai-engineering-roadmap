@@ -11,7 +11,8 @@ export type ProviderFailure =
   | "context_limit"
   | "unsupported_capability"
   | "unavailable"
-  | "unknown_bad_request";
+  | "unknown_bad_request"
+  | "provider_error";
 
 export type ProviderResult =
   | { ok: true; content: string }
@@ -105,7 +106,9 @@ export async function runGateway(
     }
     if (result.ok) return { ok: true, content: result.content, metadata: { policy } };
     lastFailure = result;
-    if (result.reason === "unknown_bad_request") return result;
+    if (result.reason === "unknown_bad_request" || result.reason === "provider_error") {
+      return result;
+    }
   }
 
   return lastFailure;

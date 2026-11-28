@@ -4,8 +4,32 @@
 **Status:** IN PROGRESS — first local increment implemented and verified with scripted adapters
 
 **Active project:** `async-llm-gateway`  
-**Curriculum:** Module 01, Lesson 1.2 — Context Window, Messages & Context Management  
-**Current workshop:** Designing a Provider-Agnostic Context Management System
+**Curriculum:** Module 01, Lesson 1.8 — Model Routing
+
+**Current workshop:** Selecting Models for Automatic Routing
+
+## Course completion metric
+- Report course completion at every checkpoint as completed roadmap sprint outcomes divided by the 24 planned sprint outcomes in [the roadmap](agentic-ai-roadmap.md). Each sprint has equal weight. Count an outcome once its deliverables meet the roadmap's definition of done. Report partial work separately.
+- **Course completion: 0% (0/24 sprint outcomes complete).** Sprint 1 is in progress. The gateway, Zod validation, and OpenAI request translation pass local tests. Live provider completion and CI remain unverified.
+- **Learning coverage:** Module 01 lessons 1.1–1.8 covered (8/8). The next step is reviewing the first sprint deliverable. Coverage is a teaching indicator separate from roadmap completion.
+
+## Current stop point — Lesson 1.8
+**Accepted:** The learner ratified [ADR-008](docs/adr/ADR-008-configured-model-routing.md). For the first version, use configured priority order for automatic model selection. Each request retains the order resolved at its start, including across fallbacks. Configuration updates apply to subsequent requests. Eligibility checks still apply, and ADR-002's pre-dispatch rejection rules remain in effect for an explicitly selected primary. Per-request ordering makes the route easier to reproduce. Configuration format and reload mechanism remain open. No implementation or tests for this decision.
+
+## Prior workshop — Lesson 1.7
+**Confirmed:** Pre-output attempt timeout and `503` share one same-model retry allowance. Eligible failures may advance through ADR-002's bounded fallback chain if budgets permit. Unknown usage retains its reservation under ADR-004. Client cancellation terminates the request and stops local in-flight work. The overall request deadline blocks new dispatches but lets an already dispatched attempt finish. Return its successful result, or a terminal timeout if it does not succeed. The active attempt keeps its original timeout, including after partial output. The learner ratified this scope in [ADR-007](docs/adr/ADR-007-timeouts-and-cancellation.md). No implementation or tests.
+
+## Prior workshop — Lesson 1.6
+**Accepted:** The learner ratified [ADR-006](docs/adr/ADR-006-typed-stream-events.md). Use one ordered typed stream. Only explicit completion indicates success. Closure before a terminal event means interruption. In strict citation mode, buffer generated text until verification succeeds. If verification is interrupted or fails, discard the candidate and emit a terminal error. Preserve an available inconclusive source passage as diagnostic evidence under ADR-005. Event names, wire encoding, and buffer limits remain open. Streaming remains unverified.
+
+## Prior workshop — Lesson 1.5
+**Accepted:** The learner ratified [ADR-005](docs/adr/ADR-005-common-provider-capabilities.md) for the common capability contract and citation validation outcomes. A fallback can provide reconstructed citations. Label a citation verified only when the source reference and its support for the associated claim have been checked. An inconclusive result invalidates the response in strict citation mode and permits a valid response with a warning in normal mode. Both return the available passage. A passage that contradicts the associated claim invalidates the response in both modes. Compatibility evidence and wire format remain open. Behavior remains unverified.
+
+## Prior workshop — Lesson 1.4
+**Accepted:** The learner chose two explicit spending modes, drawing on the idea of strict mode in programming languages. Strict mode shares one ceiling for admission across the request. Per-attempt mode checks each dispatch independently. Strict mode retains a dispatched attempt's cost reservation while its usage is unknown and replaces it with actual cost once available, so subsequent decisions reflect known spend. If only an estimate is available, strict mode may dispatch when that estimate fits. Actual charges may exceed the ceiling. The learner ratified this scope in [ADR-004](docs/adr/ADR-004-request-spending-budgets.md). Behavior remains unverified.
+
+## Prior workshop — Lesson 1.3
+**Accepted:** Option A replaces the earlier choice of B. The learner initially chose explicit temperature because it is familiar, then preferred the same semantic API approach used by context policies: the client requests reduced variation, and the gateway chooses model-specific controls. The profile is best effort on fallback, so lack of an equivalent control does not make an otherwise eligible fallback incompatible. Response metadata reports what the responding model actually used, including its defaults if the profile could not be applied. The learner ratified this scope in [ADR-003](docs/adr/ADR-003-explicit-sampling-control.md).
 
 ## Last confirmed progress
 - The learner chose TypeScript/Node.js as primary stack; Python is optional when there is a justified need.
@@ -17,7 +41,7 @@
 - **FR-CM-01 confirmed identifier:** `recent` is the stable public identifier for the policy that prioritizes recent turns. Its implementation may change while preserving that meaning.
 - **FR-CM-01 confirmed validation boundary:** The Context Manager applies common validation after policy selection and before provider translation. It checks required instructions and current request, message order and roles, and tool call/result integrity. The adapter checks the estimated token budget on the provider-formatted payload. The internal form of policy resolution remains open.
 
-## Precise stop point — FR-CM-02 boundary review
+## Prior workshop — FR-CM-02 decisions
 A primary model and fallback model have different context windows, tokenizers and token-accounting rules. A context constructed for the primary might not fit the fallback. How should the system assign responsibility between **Model Router**, **Context Manager** and **Provider Adapter**?
 
 Offer these options and invite a reasoned choice:
@@ -70,17 +94,17 @@ Offer these options and invite a reasoned choice:
 
 ## Learning and implementation evidence
 - The learner reported pushing the roadmap to GitHub. The local worktree was inspected and was clean at session start. Remote state was not verified.
-- The local `async-llm-gateway` contains conversation and context-budget source files, three experiment scripts, and `src/tests/context-budget-manager.test.ts`. The package's `npm test` script is a placeholder. Execution, test results, and FR-CM-01/02 behavior remain not verified.
+- The local `async-llm-gateway` contains conversation and context-budget source files, three experiment scripts, and `src/tests/context-budget-manager.test.ts`. `npm test` runs the scripted gateway tests.
 - The learner explicitly approved the [first local implementation increment](docs/specs/001-local-gateway.md). The TypeScript gateway and scripted-adapter tests exercise context policy, validation, budget handling, normalized provider failures, retries, and fallback. `npm test` passed 10 tests and strict type checking passed for `src`.
 - Full-project type checking reports existing errors in `experiments/02-inference.ts`. Live provider integrations, streaming, and production tokenizer calibration were deferred and remain unverified.
 - Suggested 24-week schedule is a plan, not proof of attended sessions or completed tasks.
 
 ## Next steps
-1. Review the verified local increment against ADR-001 and ADR-002, then choose the scope of the next increment.
+1. Verify the [approved OpenAI increment](docs/specs/002-validated-openai-gateway.md) with a live smoke invocation after separate authorization and local configuration of `OPENAI_API_KEY` and `LLM_MODEL`. Both variables are currently unset in the command environment. Four new transport tests and ten existing tests passed. Strict type checking passed for `src` and the new smoke script.
 2. Resolve capability sourcing, fallback eligibility, and per-attempt validation.
 3. Agree on detailed contracts and accepted ADR(s) before implementation.
 4. On explicit approval, create a small implementation spec and then delegate coding/test generation to Codex.
 5. Update this checkpoint and append a dated entry in `docs/learning-log.md` before ending the session.
 
 ## Resume prompt
-> Read AGENTS.md, HANDOVER.md, and LEARNING_STATE.md. Resume Architecture Workshop 1.2 from FR-CM-02. Summarize the confirmed design constraints, ask me one architectural question at a time, challenge my reasoning, and do not implement before an agreed ADR and my approval. Update the checkpoint at the end of the session.
+> Read AGENTS.md, HANDOVER.md, LEARNING_STATE.md, and the active ADRs. Review the first sprint outcome after Module 01 and agree on the next gateway increment before coding. Ask one architectural question at a time. Update the checkpoint and report course completion using the recorded roadmap metric.
